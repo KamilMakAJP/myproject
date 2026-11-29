@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'home',
     'lab0',
     'lab1',
+    'lab2',
 ]
 
 MIDDLEWARE = [
