@@ -1,0 +1,15 @@
+{% extends 'lab2/base.html' %}
+
+{% block content %}
+<h1>{{ photo.title }}</h1>
+
+<p><strong>Miejsce wykonania:</strong> {{ photo.location }}</p>
+<p><strong>Aparat:</strong> {{ photo.camera }}</p>
+<p><strong>Data wykonania:</strong> {{ photo.date_taken }}</p>
+<p><strong>Status:</strong> {% if photo.is_favorite %}⭐ Ulubione{% else %}Zwykłe{% endif %}</p>
+
+<h3>Opis</h3>
+<p>{{ photo.description }}</p>
+
+<a href="{% url 'lab2:gallery' %}">← Wróć do galerii</a>
+{% endblock %}

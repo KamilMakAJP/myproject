@@ -1,21 +1,25 @@
-{% extends "lab2/base.html" %}
-{% load static %}
+{% extends 'lab2/base.html' %}
 
 {% block content %}
-    <h1>Moja Galeria</h1>
-    <p>Oto kilka zdjęć związanych z moim hobby:</p>
-    
-    <div class="gallery-container">
-        
-        <div class="photo">
-            <img src="{% static 'lab2/images/foto1.jpg' %}" alt="Zdjęcie 1">
-            <p>Opis pierwszego zdjęcia</p>
-        </div>
+<h1>Galeria zdjęć (Łącznie: {{ total_photos }})</h1>
 
-        <div class="photo">
-            <img src="{% static 'lab2/images/foto2.jpg' %}" alt="Zdjęcie 2">
-            <p>Opis drugiego zdjęcia</p>
-        </div>
+<div class="gallery-grid">
+    {% for photo in photos %}
+        <div class="photo-card">
+            <h2>{{ photo.title }}</h2>
+            <p><strong>Miejsce:</strong> {{ photo.location }}</p>
+            <p><strong>Data:</strong> {{ photo.date_taken }}</p>
+            
+            {% if photo.is_favorite %}
+                <p>Ulubione zdjęcie</p>
+            {% else %}
+                <p>Standardowe ujęcie</p>
+            {% endif %}
 
-    </div>
+            <a href="{% url 'lab2:photo_detail' photo.id %}">Zobacz szczegóły</a>
+        </div>
+    {% empty %}
+        <p>Brak zdjęć w bazie danych.</p>
+    {% endfor %}
+</div>
 {% endblock %}
