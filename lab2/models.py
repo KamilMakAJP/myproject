@@ -2,8 +2,8 @@ from django.db import models
 
 class Photo(models.Model):
     title = models.CharField(max_length=100)          # krótki tekst
-    location = models.CharField(max_length=100)       # dodatkowe pole tematyczne
-    camera = models.CharField(max_length=100)         # dodatkowe pole tematyczne
+    location = models.CharField(max_length=100)
+    camera = models.CharField(max_length=100)
     description = models.TextField()                  # dłuższy tekst
     date_taken = models.DateField()                   # data
     is_favorite = models.BooleanField(default=False)  # pole logiczne (tak/nie)
