@@ -1,7 +1,12 @@
 {% extends 'lab2/base.html' %}
 
 {% block content %}
-<h1>Galeria zdjęć (Łącznie: {{ total_photos }})</h1>
+<h1>Galeria zdjęć (Wyświetlono: {{ total_photos }})</h1>
+
+<div style="margin-bottom: 20px;">
+    <a href="{% url 'lab2:gallery' %}">Wszystkie</a> |
+    <a href="{% url 'lab2:gallery' %}?fav=1">Tylko ulubione </a>
+</div>
 
 <div class="gallery-grid">
     {% for photo in photos %}
@@ -9,17 +14,17 @@
             <h2>{{ photo.title }}</h2>
             <p><strong>Miejsce:</strong> {{ photo.location }}</p>
             <p><strong>Data:</strong> {{ photo.date_taken }}</p>
-            
+
             {% if photo.is_favorite %}
-                <p>Ulubione zdjęcie</p>
+                <p> Ulubione zdjęcie</p>
             {% else %}
                 <p>Standardowe ujęcie</p>
             {% endif %}
 
-            <a href="{% url 'lab2:photo_detail' photo.id %}">Zobacz szczegóły</a>
+            <a href="{% url 'lab2:photo_detail' photo.id %}">Zobacz szczegóły →</a>
         </div>
     {% empty %}
-        <p>Brak zdjęć w bazie danych.</p>
+        <p>Brak zdjęć do wyświetlenia.</p>
     {% endfor %}
 </div>
 {% endblock %}
